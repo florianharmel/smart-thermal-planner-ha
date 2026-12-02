@@ -11,6 +11,7 @@ from homeassistant.components.recorder import get_instance
 from homeassistant.config_entries import SOURCE_USER, ConfigEntries
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.recorder import async_initialize_recorder
 from homeassistant.setup import async_setup_component
@@ -267,6 +268,36 @@ async def test_failed_command_capped_and_explicit_resume(house):
     hass.services.async_register("climate", "set_temperature", original_service.job.target)
     await service(hass, "resume")
     assert entry.runtime_data.phase == "preheating"
+
+
+@pytest.mark.parametrize("use_options", [False, True])
+async def test_mitsubishi_source_selector_accepts_the_outdoor_sensor(house, use_options):
+    hass, _, commands = house
+    if use_options:
+        entry = await setup(hass)
+        manager = hass.config_entries.options
+        form = await manager.async_init(entry.entry_id)
+    else:
+        manager = hass.config_entries.flow
+        form = await manager.async_init(DOMAIN, context={"source": SOURCE_USER})
+
+    fields = {
+        field["name"]: field
+        for field in vol.to_field_list(form["data_schema"], custom_serializer=cv.custom_serializer)
+    }
+    assert "filter" not in fields["outdoor"]["selector"]["entity"]
+    assert fields["fallback"]["selector"]["entity"]["filter"] == [
+        {"domain": ["sensor"], "device_class": ["temperature"]}
+    ]
+
+    completed = await manager.async_configure(form["flow_id"], SOURCES)
+    assert completed["type"] == "create_entry", completed
+    await hass.async_block_till_done()
+    await service(hass, "recalculate")
+    status = await service(hass, "get_status", response=True)
+    assert status["outdoor_source"] == "mitsubishi"
+    assert status["outdoor_mitsubishi"] == 2
+    assert commands == []
 
 
 async def test_options_rename_and_history_alias(house):

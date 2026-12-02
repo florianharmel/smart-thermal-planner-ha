@@ -30,10 +30,12 @@ def schema(current: dict, options: bool) -> vol.Schema:
         result[marker(key, **args)] = select
 
     for key in SOURCE_KEYS:
-        filters = [constraints[key]] if key in constraints else None
+        constraint = constraints.get(key)
+        # An empty filter list matches no entities in the Home Assistant picker.
+        config = selector.EntitySelectorConfig(filter=[constraint]) if constraint else None
         append(
             key,
-            selector.EntitySelector(selector.EntitySelectorConfig(filter=filters)),
+            selector.EntitySelector(config),
             key in SOURCE_REQUIRED,
         )
     for key in ATTR_KEYS:

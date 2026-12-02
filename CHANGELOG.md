@@ -1,5 +1,9 @@
 # Changements
 
+## 0.1.1
+
+- Corrige la liste vide du champ **Sonde extérieure Mitsubishi** dans l’installation et les options.
+
 ## 0.1.0
 
 - Première version de l’intégration pour un salon.
