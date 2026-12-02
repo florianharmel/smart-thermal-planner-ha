@@ -1,0 +1,325 @@
+{
+  "title": "Smart Thermal Planner",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the lounge",
+        "description": "The integration starts in simulation mode. Select the lounge sensors.",
+        "data": {
+          "thermostat": "Lounge Versatile Thermostat",
+          "indoor": "Lounge SwitchBot temperature sensor",
+          "outdoor": "Mitsubishi outdoor temperature source",
+          "outdoor_attribute": "Outdoor temperature attribute",
+          "pac": "Mitsubishi climate entity (read only)",
+          "fallback": "Local outdoor fallback sensor",
+          "weather": "Weather entity",
+          "humidity": "Humidity sensor",
+          "occupancy": "Occupancy entity"
+        }
+      }
+    },
+    "error": {
+      "invalid_thermostat": "Select a registered Versatile Thermostat.",
+      "identical_thermostat": "Select the physical Mitsubishi entity.",
+      "identical_sensor": "Select a separate outdoor source.",
+      "invalid_temperature": "The source must provide a numeric temperature state or attribute.",
+      "invalid_setpoints": "The absence setpoint must be at or below both the comfort and maximum setpoints.",
+      "invalid_entity_id": "Enter a valid entity ID."
+    },
+    "abort": {
+      "already_configured": "The lounge is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lounge settings",
+        "data": {
+          "thermostat": "Lounge Versatile Thermostat",
+          "indoor": "Lounge SwitchBot temperature sensor",
+          "outdoor": "Mitsubishi outdoor temperature source",
+          "outdoor_attribute": "Outdoor temperature attribute",
+          "pac": "Mitsubishi climate entity (read only)",
+          "fallback": "Local outdoor fallback sensor",
+          "weather": "Weather entity",
+          "humidity": "Humidity sensor",
+          "occupancy": "Occupancy entity",
+          "historical_thermostat": "Former virtual thermostat entity ID",
+          "historical_pac": "Former heat pump entity ID",
+          "historical_outdoor": "Former outdoor temperature entity ID",
+          "historical_indoor": "Former SwitchBot entity ID",
+          "absence": "Default absence setpoint (°C)",
+          "comfort": "Default comfort setpoint (°C)",
+          "maximum": "Maximum setpoint (°C)",
+          "initial_rate": "Initial heating rate (°C/h)",
+          "margin": "Safety margin (min)",
+          "lead": "Maximum lead time (h)",
+          "recalculate_minutes": "Recalculation interval (min)",
+          "sample_minutes": "History sampling interval (min)",
+          "history_days": "History window (days)",
+          "tolerance": "Target tolerance (°C)",
+          "stabilize_minutes": "Target stabilization (min)",
+          "max_age_minutes": "Maximum age of temperature readings (min)",
+          "manage_absence": "Apply the absence setpoint for a confirmed arrival",
+          "restore_on_cancel": "Restore the absence setpoint after cancellation",
+          "trust_pac_action": "Use heat pump activity after verifying it on this installation"
+        }
+      }
+    },
+    "error": {
+      "invalid_thermostat": "Select a registered Versatile Thermostat.",
+      "identical_thermostat": "Select the physical Mitsubishi entity.",
+      "identical_sensor": "Select a separate outdoor source.",
+      "invalid_temperature": "The source must provide a numeric temperature state or attribute.",
+      "invalid_setpoints": "The absence setpoint must be at or below both the comfort and maximum setpoints.",
+      "invalid_entity_id": "Enter a valid entity ID."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Planner status",
+        "state": {
+          "disabled": "Disabled",
+          "idle": "Idle",
+          "scheduled": "Arrival confirmed",
+          "waiting": "Waiting",
+          "preheating": "Preheating",
+          "target_reached": "Target stabilized",
+          "comfort": "Holding comfort",
+          "manual_override": "Manual override",
+          "degraded": "Insufficient data",
+          "error": "Error"
+        }
+      },
+      "decision": {
+        "name": "Last decision",
+        "state": {
+          "idle": "No confirmed arrival",
+          "disabled": "Planner disabled",
+          "arrival_passed": "Arrival passed before heating started",
+          "indoor_missing": "Indoor reading missing, stale or implausible",
+          "outdoor_missing": "Outdoor reading missing or stale",
+          "thermostat_unavailable": "Virtual thermostat or heat pump unavailable",
+          "holding_comfort": "Comfort setpoint held",
+          "waiting_start": "Waiting for the estimated heating start",
+          "already_warm": "Expected to be warm enough without preheating",
+          "command_retry_exhausted": "Command retry limit reached",
+          "command_retry_wait": "Waiting before the next retry",
+          "command_failed": "Command failed or setpoint unconfirmed",
+          "preheating": "Tracking preheating",
+          "target_reached": "Room stabilized around the target",
+          "confirmed": "Arrival confirmed",
+          "explicit_resume_required": "Resume control to continue",
+          "cancelled_restore_failed": "Arrival cancelled, absence setpoint unconfirmed",
+          "configuration_changed": "Measurement or control configuration changed",
+          "command_interrupted": "Command interrupted during restart",
+          "manual_thermostat_change": "Thermostat mode, setpoint or preset changed",
+          "thermostat_changed_since_observation": "Thermostat differs from the last observed settings"
+        }
+      },
+      "indoor": {
+        "name": "Lounge temperature"
+      },
+      "outdoor_mitsubishi": {
+        "name": "Mitsubishi outdoor temperature"
+      },
+      "outdoor_used": {
+        "name": "Outdoor temperature in use"
+      },
+      "outdoor_source": {
+        "name": "Outdoor temperature source",
+        "state": {
+          "mitsubishi": "Mitsubishi",
+          "fallback": "Local fallback sensor",
+          "weather": "Weather",
+          "cached_local": "Last local measurement"
+        }
+      },
+      "outdoor_age": {
+        "name": "Outdoor reading age"
+      },
+      "outdoor_forecast": {
+        "name": "Forecast outdoor temperature"
+      },
+      "weather_bias": {
+        "name": "Local weather bias"
+      },
+      "planned_start": {
+        "name": "Planned heating start"
+      },
+      "estimated_target": {
+        "name": "Estimated target time"
+      },
+      "estimated_duration": {
+        "name": "Estimated heating duration"
+      },
+      "time_to_start": {
+        "name": "Time until start"
+      },
+      "time_to_target": {
+        "name": "Time until target"
+      },
+      "predicted_arrival": {
+        "name": "Predicted temperature at arrival"
+      },
+      "heating_rate": {
+        "name": "Heating rate"
+      },
+      "cooling_rate": {
+        "name": "Cooling rate"
+      },
+      "model_quality": {
+        "name": "Model quality",
+        "state": {
+          "assumption": "Initial assumption",
+          "limited": "Limited data",
+          "supported": "Comparable history"
+        }
+      },
+      "heating_sessions": {
+        "name": "Usable heating episodes"
+      },
+      "cooling_sessions": {
+        "name": "Usable cooling episodes"
+      },
+      "last_error": {
+        "name": "Latest backtest error"
+      },
+      "mean_error": {
+        "name": "Backtest mean absolute error"
+      },
+      "history_status": {
+        "name": "History analysis status",
+        "state": {
+          "pending": "Pending",
+          "importing": "Analyzing",
+          "ready": "Complete",
+          "empty": "No usable history",
+          "error": "Analysis failed"
+        }
+      },
+      "humidity": {
+        "name": "Lounge humidity"
+      }
+    },
+    "binary_sensor": {
+      "arrival_scheduled": {
+        "name": "Arrival confirmed"
+      },
+      "preheat_required": {
+        "name": "Preheat required"
+      },
+      "preheat_active": {
+        "name": "Preheat active"
+      },
+      "target_reached": {
+        "name": "Target temperature stabilized"
+      },
+      "data_valid": {
+        "name": "Temperatures valid"
+      },
+      "late_risk": {
+        "name": "Risk of late heating"
+      },
+      "trained": {
+        "name": "Model trained"
+      }
+    },
+    "datetime": {
+      "arrival_draft": {
+        "name": "Draft arrival"
+      }
+    },
+    "number": {
+      "target": {
+        "name": "Draft target temperature"
+      },
+      "absence": {
+        "name": "Draft absence temperature"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Planner enabled"
+      },
+      "simulation": {
+        "name": "Simulation mode"
+      }
+    },
+    "button": {
+      "confirm": {
+        "name": "Confirm arrival"
+      },
+      "cancel": {
+        "name": "Cancel arrival"
+      },
+      "recalculate": {
+        "name": "Recalculate now"
+      },
+      "start_now": {
+        "name": "Start now"
+      },
+      "resume": {
+        "name": "Resume control"
+      },
+      "import_history": {
+        "name": "Reanalyze history"
+      }
+    }
+  },
+  "services": {
+    "schedule_arrival": {
+      "name": "Confirm an arrival",
+      "description": "Schedules or replaces the lounge arrival.",
+      "fields": {
+        "arrival": {
+          "name": "Date and time",
+          "description": "ISO 8601 date in the Home Assistant time zone or with an explicit offset."
+        },
+        "temperature": {
+          "name": "Target temperature",
+          "description": "Setpoint in degrees Celsius."
+        },
+        "absence_temperature": {
+          "name": "Absence temperature",
+          "description": "Optional setpoint in degrees Celsius."
+        }
+      }
+    },
+    "cancel_arrival": {
+      "name": "Cancel arrival",
+      "description": "Cancels the confirmed arrival."
+    },
+    "start_now": {
+      "name": "Start now",
+      "description": "Starts a confirmed arrival early."
+    },
+    "recalculate": {
+      "name": "Recalculate",
+      "description": "Updates the estimate."
+    },
+    "resume": {
+      "name": "Resume",
+      "description": "Releases the control pause."
+    },
+    "import_history": {
+      "name": "Reanalyze history",
+      "description": "Reads available Recorder history again."
+    },
+    "reset_learning": {
+      "name": "Reset learning",
+      "description": "Clears learned aggregates and excludes data from before the reset.",
+      "fields": {
+        "confirm": {
+          "name": "Confirm deletion",
+          "description": "Confirm removal of learned data."
+        }
+      }
+    },
+    "get_status": {
+      "name": "Read planner status",
+      "description": "Returns the schedule, curves and learning results."
+    }
+  }
+}

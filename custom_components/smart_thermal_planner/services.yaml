@@ -1,0 +1,38 @@
+schedule_arrival:
+  fields:
+    arrival:
+      required: true
+      example: "2027-01-08T20:00:00+01:00"
+      selector:
+        datetime:
+    temperature:
+      required: true
+      example: 19
+      selector:
+        number:
+          min: 5
+          max: 30
+          step: 0.1
+          mode: box
+          unit_of_measurement: "°C"
+    absence_temperature:
+      example: 10
+      selector:
+        number:
+          min: 5
+          max: 30
+          step: 0.1
+          mode: box
+          unit_of_measurement: "°C"
+cancel_arrival:
+start_now:
+recalculate:
+resume:
+import_history:
+reset_learning:
+  fields:
+    confirm:
+      required: true
+      selector:
+        boolean:
+get_status:

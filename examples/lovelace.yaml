@@ -1,0 +1,23 @@
+# Remplacer chaque identifiant par celui affiché sur l'appareil Smart Thermal Planner.
+type: vertical-stack
+cards:
+  - type: entities
+    title: Préparer mon arrivée
+    entities:
+      - sensor.remplacer_temperature_salon
+      - sensor.remplacer_temperature_exterieure_mitsubishi
+      - datetime.remplacer_arrivee_a_confirmer
+      - number.remplacer_temperature_cible
+      - number.remplacer_temperature_absence
+      - sensor.remplacer_debut_de_chauffe
+      - sensor.remplacer_duree_estimee
+      - sensor.remplacer_qualite_du_modele
+      - binary_sensor.remplacer_risque_de_retard
+      - button.remplacer_confirmer_arrivee
+      - button.remplacer_annuler_arrivee
+  - type: history-graph
+    title: Températures observées
+    hours_to_show: 24
+    entities:
+      - sensor.remplacer_temperature_salon
+      - sensor.remplacer_temperature_exterieure_mitsubishi

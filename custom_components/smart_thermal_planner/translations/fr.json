@@ -1,0 +1,325 @@
+{
+  "title": "Smart Thermal Planner",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer le salon",
+        "description": "L’intégration démarre en simulation. Sélectionnez les sources du salon.",
+        "data": {
+          "thermostat": "Versatile Thermostat du salon",
+          "indoor": "Capteur SwitchBot du salon",
+          "outdoor": "Sonde extérieure Mitsubishi",
+          "outdoor_attribute": "Attribut de température extérieure",
+          "pac": "Entité climate Mitsubishi (lecture seule)",
+          "fallback": "Capteur extérieur local de repli",
+          "weather": "Entité météo",
+          "humidity": "Capteur d’humidité",
+          "occupancy": "Entité d’occupation"
+        }
+      }
+    },
+    "error": {
+      "invalid_thermostat": "Sélectionner un Versatile Thermostat enregistré.",
+      "identical_thermostat": "Sélectionner l’entité physique Mitsubishi.",
+      "identical_sensor": "Sélectionner une source extérieure distincte.",
+      "invalid_temperature": "La source doit fournir un état ou un attribut de température numérique.",
+      "invalid_setpoints": "La consigne d’absence doit être inférieure ou égale à la consigne de confort et à la consigne maximale.",
+      "invalid_entity_id": "Saisir un identifiant d’entité valide."
+    },
+    "abort": {
+      "already_configured": "Le salon est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Paramètres du salon",
+        "data": {
+          "thermostat": "Versatile Thermostat du salon",
+          "indoor": "Capteur SwitchBot du salon",
+          "outdoor": "Sonde extérieure Mitsubishi",
+          "outdoor_attribute": "Attribut de température extérieure",
+          "pac": "Entité climate Mitsubishi (lecture seule)",
+          "fallback": "Capteur extérieur local de repli",
+          "weather": "Entité météo",
+          "humidity": "Capteur d’humidité",
+          "occupancy": "Entité d’occupation",
+          "historical_thermostat": "Ancien identifiant du thermostat virtuel",
+          "historical_pac": "Ancien identifiant de la PAC",
+          "historical_outdoor": "Ancien identifiant de la sonde extérieure",
+          "historical_indoor": "Ancien identifiant du SwitchBot",
+          "absence": "Consigne d’absence par défaut (°C)",
+          "comfort": "Consigne de confort par défaut (°C)",
+          "maximum": "Consigne maximale (°C)",
+          "initial_rate": "Vitesse de chauffe initiale (°C/h)",
+          "margin": "Marge de sécurité (min)",
+          "lead": "Anticipation maximale (h)",
+          "recalculate_minutes": "Intervalle de recalcul (min)",
+          "sample_minutes": "Intervalle d’échantillonnage historique (min)",
+          "history_days": "Fenêtre d’historique (jours)",
+          "tolerance": "Tolérance pour atteindre la cible (°C)",
+          "stabilize_minutes": "Stabilisation de la cible (min)",
+          "max_age_minutes": "Âge maximal des températures (min)",
+          "manage_absence": "Appliquer la consigne d’absence pour une arrivée confirmée",
+          "restore_on_cancel": "Rétablir la consigne d’absence après annulation",
+          "trust_pac_action": "Utiliser l’activité de la PAC après vérification sur l’installation"
+        }
+      }
+    },
+    "error": {
+      "invalid_thermostat": "Sélectionner un Versatile Thermostat enregistré.",
+      "identical_thermostat": "Sélectionner l’entité physique Mitsubishi.",
+      "identical_sensor": "Sélectionner une source extérieure distincte.",
+      "invalid_temperature": "La source doit fournir un état ou un attribut de température numérique.",
+      "invalid_setpoints": "La consigne d’absence doit être inférieure ou égale à la consigne de confort et à la consigne maximale.",
+      "invalid_entity_id": "Saisir un identifiant d’entité valide."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "État du planificateur",
+        "state": {
+          "disabled": "Désactivé",
+          "idle": "Au repos",
+          "scheduled": "Arrivée confirmée",
+          "waiting": "En attente",
+          "preheating": "Préchauffage",
+          "target_reached": "Cible stabilisée",
+          "comfort": "Maintien du confort",
+          "manual_override": "Intervention manuelle",
+          "degraded": "Données insuffisantes",
+          "error": "Erreur"
+        }
+      },
+      "decision": {
+        "name": "Dernière décision",
+        "state": {
+          "idle": "Aucune arrivée confirmée",
+          "disabled": "Planificateur désactivé",
+          "arrival_passed": "Heure d’arrivée dépassée avant le démarrage",
+          "indoor_missing": "Mesure intérieure indisponible, périmée ou incohérente",
+          "outdoor_missing": "Mesure extérieure indisponible ou périmée",
+          "thermostat_unavailable": "Thermostat virtuel ou PAC indisponible",
+          "holding_comfort": "Consigne de confort conservée",
+          "waiting_start": "En attente de l’heure de démarrage estimée",
+          "already_warm": "Température suffisante prévue sans préchauffage",
+          "command_retry_exhausted": "Nombre maximal de tentatives atteint",
+          "command_retry_wait": "En attente avant la prochaine tentative",
+          "command_failed": "Commande en échec ou consigne non confirmée",
+          "preheating": "Préchauffage suivi",
+          "target_reached": "Température cible stabilisée",
+          "confirmed": "Arrivée confirmée",
+          "explicit_resume_required": "Reprendre le pilotage pour continuer",
+          "cancelled_restore_failed": "Arrivée annulée, retour à la consigne d’absence non confirmé",
+          "configuration_changed": "Configuration de mesure ou de pilotage modifiée",
+          "command_interrupted": "Commande interrompue au redémarrage",
+          "manual_thermostat_change": "Mode, consigne ou preset modifié depuis le thermostat",
+          "thermostat_changed_since_observation": "Réglage du thermostat différent du dernier état observé"
+        }
+      },
+      "indoor": {
+        "name": "Température du salon"
+      },
+      "outdoor_mitsubishi": {
+        "name": "Température extérieure Mitsubishi"
+      },
+      "outdoor_used": {
+        "name": "Température extérieure utilisée"
+      },
+      "outdoor_source": {
+        "name": "Source extérieure utilisée",
+        "state": {
+          "mitsubishi": "Mitsubishi",
+          "fallback": "Capteur extérieur de repli",
+          "weather": "Météo",
+          "cached_local": "Dernière mesure locale"
+        }
+      },
+      "outdoor_age": {
+        "name": "Âge de la mesure extérieure"
+      },
+      "outdoor_forecast": {
+        "name": "Température extérieure prévue"
+      },
+      "weather_bias": {
+        "name": "Écart local moyen de la météo"
+      },
+      "planned_start": {
+        "name": "Début de chauffe prévu"
+      },
+      "estimated_target": {
+        "name": "Atteinte de la cible estimée"
+      },
+      "estimated_duration": {
+        "name": "Durée de chauffe estimée"
+      },
+      "time_to_start": {
+        "name": "Temps avant démarrage"
+      },
+      "time_to_target": {
+        "name": "Temps avant la cible"
+      },
+      "predicted_arrival": {
+        "name": "Température prévue à l’arrivée"
+      },
+      "heating_rate": {
+        "name": "Vitesse de chauffe"
+      },
+      "cooling_rate": {
+        "name": "Vitesse de refroidissement"
+      },
+      "model_quality": {
+        "name": "Qualité du modèle",
+        "state": {
+          "assumption": "Hypothèse initiale",
+          "limited": "Données limitées",
+          "supported": "Historique comparable"
+        }
+      },
+      "heating_sessions": {
+        "name": "Épisodes de chauffe exploitables"
+      },
+      "cooling_sessions": {
+        "name": "Épisodes de refroidissement exploitables"
+      },
+      "last_error": {
+        "name": "Dernière erreur rétrospective"
+      },
+      "mean_error": {
+        "name": "Erreur absolue moyenne rétrospective"
+      },
+      "history_status": {
+        "name": "État de l’analyse historique",
+        "state": {
+          "pending": "En attente",
+          "importing": "Analyse en cours",
+          "ready": "Analyse terminée",
+          "empty": "Historique inexploitable ou absent",
+          "error": "Échec de l’analyse"
+        }
+      },
+      "humidity": {
+        "name": "Humidité du salon"
+      }
+    },
+    "binary_sensor": {
+      "arrival_scheduled": {
+        "name": "Arrivée confirmée"
+      },
+      "preheat_required": {
+        "name": "Préchauffage nécessaire"
+      },
+      "preheat_active": {
+        "name": "Préchauffage actif"
+      },
+      "target_reached": {
+        "name": "Température cible stabilisée"
+      },
+      "data_valid": {
+        "name": "Températures valides"
+      },
+      "late_risk": {
+        "name": "Risque de retard"
+      },
+      "trained": {
+        "name": "Modèle entraîné"
+      }
+    },
+    "datetime": {
+      "arrival_draft": {
+        "name": "Arrivée à confirmer"
+      }
+    },
+    "number": {
+      "target": {
+        "name": "Température cible à confirmer"
+      },
+      "absence": {
+        "name": "Température d’absence à confirmer"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Planificateur activé"
+      },
+      "simulation": {
+        "name": "Mode simulation"
+      }
+    },
+    "button": {
+      "confirm": {
+        "name": "Confirmer l’arrivée"
+      },
+      "cancel": {
+        "name": "Annuler l’arrivée"
+      },
+      "recalculate": {
+        "name": "Recalculer maintenant"
+      },
+      "start_now": {
+        "name": "Démarrer maintenant"
+      },
+      "resume": {
+        "name": "Reprendre le pilotage"
+      },
+      "import_history": {
+        "name": "Réanalyser l’historique"
+      }
+    }
+  },
+  "services": {
+    "schedule_arrival": {
+      "name": "Confirmer une arrivée",
+      "description": "Planifie ou remplace l’arrivée du salon.",
+      "fields": {
+        "arrival": {
+          "name": "Date et heure",
+          "description": "Date ISO 8601 dans le fuseau Home Assistant ou avec décalage explicite."
+        },
+        "temperature": {
+          "name": "Température cible",
+          "description": "Consigne en degrés Celsius."
+        },
+        "absence_temperature": {
+          "name": "Température d’absence",
+          "description": "Consigne facultative en degrés Celsius."
+        }
+      }
+    },
+    "cancel_arrival": {
+      "name": "Annuler l’arrivée",
+      "description": "Annule l’arrivée confirmée."
+    },
+    "start_now": {
+      "name": "Démarrer maintenant",
+      "description": "Avance le départ d’une arrivée confirmée."
+    },
+    "recalculate": {
+      "name": "Recalculer",
+      "description": "Actualise l’estimation."
+    },
+    "resume": {
+      "name": "Reprendre",
+      "description": "Autorise la reprise du pilotage."
+    },
+    "import_history": {
+      "name": "Réanalyser l’historique",
+      "description": "Relit l’historique de Recorder disponible."
+    },
+    "reset_learning": {
+      "name": "Réinitialiser l’apprentissage",
+      "description": "Efface les agrégats appris et exclut les données antérieures à la réinitialisation.",
+      "fields": {
+        "confirm": {
+          "name": "Confirmer l’effacement",
+          "description": "Confirmer la réinitialisation des données apprises."
+        }
+      }
+    },
+    "get_status": {
+      "name": "Lire l’état du planificateur",
+      "description": "Renvoie la planification, les courbes et les résultats de l’apprentissage."
+    }
+  }
+}
